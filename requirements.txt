@@ -1,0 +1,9 @@
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.10.4
+pandas==2.2.3
+numpy==1.26.4
+joblib==1.4.2
+# IMPORTANT: must match the version you trained the model with
+# (run `pip show scikit-learn` locally). Add xgboost/lightgbm too if your pipeline uses them.
+scikit-learn==1.5.2

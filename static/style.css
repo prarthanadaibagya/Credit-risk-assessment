@@ -1,0 +1,57 @@
+:root{
+  --paper:#e9efe9; --card:#f7faf6; --ink:#12372a; --muted:#5a7266; --line:#cbd9cf;
+  --brass:#b8893b; --safe:#2f7d5b; --risk:#c2412d;
+  --serif:"Fraunces",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);
+  background-image:radial-gradient(circle at 12% -10%,#fff8 0,#fff0 45%),repeating-linear-gradient(0deg,#0000 0 31px,#12372a0a 31px 32px)}
+.top{max-width:1080px;margin:0 auto;padding:48px 24px 8px}
+.top h1{font:700 clamp(2.2rem,5vw,3.4rem)/1.05 var(--serif);margin:0 0 8px;letter-spacing:-.02em;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.top p{margin:0;color:var(--muted);max-width:46ch;animation:rise .8s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.layout{max-width:1080px;margin:24px auto 64px;padding:0 24px;display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+fieldset{border:0;padding:0;margin:0 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+legend{font:600 1.25rem var(--serif);padding:0;margin-bottom:12px;float:left;width:100%}
+legend+*{clear:both}
+label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--muted);font-weight:500}
+label.wide{grid-column:1/-1}
+input,select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px #b8893b33}
+input:invalid:not(:placeholder-shown):not(:focus){border-color:var(--risk)}
+.calc{display:flex;align-items:baseline;gap:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:8px}
+.calc output{font:700 1.2rem var(--serif);color:var(--ink);min-width:3.5ch}
+.calc small{color:var(--muted)}
+
+.presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:22px;font-size:.9rem;color:var(--muted)}
+.presets button{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer;transition:background .2s,border-color .2s}
+.presets button:hover{background:#fff;border-color:var(--brass)}
+
+.cta{position:relative;width:100%;font:600 1.05rem var(--sans);color:#fff;background:var(--ink);border:0;border-radius:10px;padding:15px;cursor:pointer;overflow:hidden;transition:transform .15s,background .2s}
+.cta:hover{background:#0c2a20}.cta:active{transform:scale(.985)}
+.cta:focus-visible,.presets button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.cta .spin{display:none;width:18px;height:18px;border:2.5px solid #fff5;border-top-color:#fff;border-radius:50%;margin:0 auto;animation:spin .7s linear infinite}
+.cta.busy .label{display:none}.cta.busy .spin{display:block}.cta.busy{pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error{margin:12px 0 0;color:var(--risk);font-size:.92rem}
+
+.result{position:sticky;top:24px;text-align:center}
+.dial{width:100%;max-width:340px;overflow:visible}
+.needle,.thr{transform-origin:100px 100px}
+.needle{transition:transform 1.6s cubic-bezier(.34,1.45,.5,1)}
+.thr{transition:transform 1s .3s cubic-bezier(.2,.8,.2,1)}
+.idle{color:var(--muted);padding:8px 8px 16px}
+.big{font:700 4.5rem/1 var(--serif);letter-spacing:-.03em}
+.big small{font-size:1.6rem;margin-left:2px;color:var(--muted)}
+.sub{margin:4px 0 18px;color:var(--muted)}
+.badge{display:inline-block;font:600 1rem var(--sans);padding:8px 20px;border-radius:999px;color:#fff;animation:pop .5s .9s cubic-bezier(.3,1.6,.5,1) both}
+.badge.low{background:var(--safe)}.badge.high{background:var(--risk)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.note{margin:16px 0 0;font-size:.9rem;color:var(--muted)}
+.result.shake{animation:shake .5s .9s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+@media(max-width:820px){.layout{grid-template-columns:1fr}.result{position:static}fieldset{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-delay:0s!important}}
